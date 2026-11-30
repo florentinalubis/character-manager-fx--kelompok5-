@@ -61,25 +61,21 @@ public class CharacterManager {
     }
 
     public int getTotalCharacters() {
-        return characters.size();
+    return characters.size();
+}
+
+public double getAverageLevel() {
+
+    if (characters.isEmpty()) {
+        return 0;
     }
 
-    public List<Character> getAllCharacters() {
-        return new ArrayList<>(characters);
+    int total = 0;
+
+    for (Character character : characters) {
+        total += character.getLevel();
     }
 
-    public double getAverageLevel() {
-
-        if (characters.isEmpty()) {
-            return 0;
-        }
-
-        int total = 0;
-
-        for (Character character : characters) {
-            total += character.getLevel();
-        }
-
-        return (double) total / characters.size();
-    }
+    return (double) total / characters.size();
+}
 }
