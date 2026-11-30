@@ -10,7 +10,7 @@ public class CharacterManager {
     public void addCharacter(Character character) {
 
         if (character == null) {
-            throw new IlalegalArgumentException(
+            throw new IllegalArgumentException(
                 "Karakter tidak boleh null."
             );
         }
