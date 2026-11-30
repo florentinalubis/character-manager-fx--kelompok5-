@@ -5,14 +5,21 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
+import java.net.URL;
+
 public class CharacterManagerApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
 
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/view/CharacterView.fxml")
-        );
+        URL view = getClass().getResource("/view/CharacterView.fxml");
+        if (view == null) {
+            throw new IllegalStateException(
+                    "FXML resource not found: /view/CharacterView.fxml"
+            );
+        }
+
+        FXMLLoader loader = new FXMLLoader(view);
 
         Scene scene = new Scene(loader.load(), 1200, 750);
 
