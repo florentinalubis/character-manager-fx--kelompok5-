@@ -90,8 +90,14 @@
                     <Separator style="-fx-opacity: 0.3;" />
 
                     <!-- EMPTY STATE -->
-                    <VBox fx:id="characterContainer" alignment="CENTER" minHeight="250" spacing="12" style="-fx-background-color: #1e293b;                                  -fx-background-radius: 15;                                  -fx-border-color: #334155;                                  -fx-border-radius: 15;">
-
+                    <VBox fx:id="emptyStateContainer"
+    alignment="CENTER"
+    minHeight="250"
+    spacing="12"
+    style="-fx-background-color: #1e293b;
+            -fx-background-radius: 15;
+            -fx-border-color: #334155;
+            -fx-border-radius: 15;">
                         <Label style="-fx-font-size: 55px;                                       -fx-text-fill: #818cf8;" text="⚔" />
 
                         <Label style="-fx-font-size: 21px;                                       -fx-font-weight: bold;                                       -fx-text-fill: white;" text="No Heroes Yet" />
