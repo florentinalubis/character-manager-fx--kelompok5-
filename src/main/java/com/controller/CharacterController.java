@@ -61,6 +61,7 @@ public class CharacterController {
     public void initialize() {
 
         typeComboBox.getItems().setAll(CharacterType.values());
+        levelField.setOnAction(event -> handleSave());
 
         // Membuat area daftar karakter
         characterContainer.getChildren().add(characterList);
