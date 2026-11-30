@@ -62,6 +62,10 @@
 
             <TextField fx:id="levelField" prefHeight="43" promptText="Level 1 - 99" style="-fx-background-color: #334155;                               -fx-text-fill: white;                               -fx-prompt-text-fill: #94a3b8;                               -fx-background-radius: 8;                               -fx-border-radius: 8;                               -fx-border-color: #475569;" />
 
+            <Label text="Masukkan level berupa angka dari 1 sampai 99."
+            style="-fx-text-fill: #94a3b8;
+            -fx-font-size: 10px;" />
+
             <Region VBox.vgrow="ALWAYS" />
 
             <Button maxWidth="Infinity" onAction="#handleSave" prefHeight="46" style="-fx-background-color: #6366f1;                            -fx-text-fill: white;                            -fx-font-weight: bold;                            -fx-background-radius: 9;                            -fx-cursor: hand;" text="✚   SAVE CHARACTER" />
