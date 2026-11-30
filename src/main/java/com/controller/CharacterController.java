@@ -75,10 +75,13 @@ public class CharacterController {
     private void handleSave() {
 
         String name = nameField.getText();
+        if (name != null) {
+            name = name.trim();
+        }
         CharacterType type = typeComboBox.getValue();
         String levelText = levelField.getText();
 
-        if (name == null || name.trim().isEmpty()) {
+        if (name == null || name.isEmpty()) {
             showAlert(
                     Alert.AlertType.WARNING,
                     "Validasi",
@@ -87,26 +90,6 @@ public class CharacterController {
             nameField.requestFocus();
             return;
         }
-
-        if (name.trim().length() < 3 || name.trim().length() > 30) {
-    showAlert(
-        Alert.AlertType.WARNING,
-        "Validasi Nama",
-        "Nama karakter harus terdiri dari 3 sampai 30 karakter."
-    );
-    nameField.requestFocus();
-    return;
-}
-
-if (!name.trim().matches("[\\p{L}][\\p{L} '-]*")) {
-    showAlert(
-        Alert.AlertType.WARNING,
-        "Validasi Nama",
-        "Nama hanya boleh berisi huruf, spasi, tanda hubung, dan apostrof."
-    );
-    nameField.requestFocus();
-    return;
-}
 
         if (type == null) {
             showAlert(
