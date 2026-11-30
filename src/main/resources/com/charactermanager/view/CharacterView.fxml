@@ -138,7 +138,11 @@
 
             <Region HBox.hgrow="ALWAYS" />
 
-            <Label fx:id="statusLabel" style="-fx-text-fill: #4ade80;                           -fx-font-weight: bold;" text="● SYSTEM READY" />
+            <Label fx:id="versionLabel"
+    style="-fx-text-fill: #64748b;
+            -fx-font-size: 10px;"
+    text="CHARACTER MANAGER v1.0" />
+
         </HBox>
     </bottom>
 
