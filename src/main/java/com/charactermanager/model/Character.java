@@ -59,22 +59,22 @@ public class Character {
     }
 
     @Override
-    public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-
-        if (!(obj instanceof Character)) {
-            return false;
-        }
-
-        Character other = (Character) obj;
-
-        return name.equalsIgnoreCase(other.name);
+public boolean equals(Object obj) {
+    if (this == obj) {
+        return true;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(name.toLowerCase());
+    if (!(obj instanceof Character)) {
+        return false;
     }
+
+    Character other = (Character) obj;
+
+    return name.equalsIgnoreCase(other.name);
+}
+
+@Override
+public int hashCode() {
+    return Objects.hash(name.toLowerCase());
+}
 }
