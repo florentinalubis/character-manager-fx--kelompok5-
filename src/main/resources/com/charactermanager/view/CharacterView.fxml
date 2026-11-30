@@ -102,11 +102,21 @@
             -fx-background-radius: 15;
             -fx-border-color: #334155;
             -fx-border-radius: 15;">
-                        <Label style="-fx-font-size: 55px;                                       -fx-text-fill: #818cf8;" text="⚔" />
+                        <Label fx:id="emptyStateIcon"
+    style="-fx-font-size: 55px;
+            -fx-text-fill: #818cf8;"
+    text="⚔" />
 
-                        <Label style="-fx-font-size: 21px;                                       -fx-font-weight: bold;                                       -fx-text-fill: white;" text="No Heroes Yet" />
+<Label fx:id="emptyStateTitle"
+    style="-fx-font-size: 21px;
+            -fx-font-weight: bold;
+            -fx-text-fill: white;"
+    text="No Heroes Yet" />
 
-                        <Label style="-fx-font-size: 12px;                                       -fx-text-fill: #94a3b8;" text="Tambahkan karakter pertamamu melalui form di sebelah kiri." />
+<Label fx:id="emptyStateDescription"
+    style="-fx-font-size: 12px;
+            -fx-text-fill: #94a3b8;"
+    text="Tambahkan karakter pertamamu melalui form di sebelah kiri." />
                     </VBox>
 
                 </VBox>
