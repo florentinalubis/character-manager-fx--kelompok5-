@@ -76,7 +76,7 @@
 
     <!-- AREA KARAKTER -->
     <center>
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: #0f172a;                            -fx-background-color: #0f172a;">
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: #0f162a;                            -fx-background-color: #0f172a;">
 
             <content>
                 <VBox fx:id="characterContainer" spacing="18" style="-fx-background-color: #0f172a;">
