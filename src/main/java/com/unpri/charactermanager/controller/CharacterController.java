@@ -493,7 +493,7 @@ public class CharacterController {
         deleteButton.setDisable(true);
         deleteButton.setStyle("-fx-background-color: #dc2626; -fx-text-fill: white; "
                 + "-fx-font-weight: bold; -fx-background-radius: 7; -fx-cursor: hand;");
-        deleteButton.setOnAction(event -> deleteSelectedCharacter(character.getName()));
+        deleteButton.setOnMouseClicked(MouseEvent::consume);\n        deleteButton.setOnAction(event -> deleteSelectedCharacter(character.getName()));
 
         card.getChildren().addAll(details, deleteButton);
         cardsByName.put(character.getName(), card);
