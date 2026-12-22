@@ -81,4 +81,19 @@ public double getAverageLevel() {
 public List<Character> getAllCharacters() {
     return new ArrayList<>(characters);
 }
+public List<Character> findByType(CharacterType type) {
+    if (type == null) {
+        return getAllCharacters();
+    }
+
+    List<Character> result = new ArrayList<>();
+
+    for (Character character : characters) {
+        if (character.getType() == type) {
+            result.add(character);
+        }
+    }
+
+    return result;
+}
 }
