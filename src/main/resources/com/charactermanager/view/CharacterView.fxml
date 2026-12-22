@@ -12,22 +12,6 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<<<<<<< HEAD
-<<<<<<< HEAD
-<BorderPane prefHeight="750"
-            prefWidth="1200"
-            styleClass="root"
-            stylesheets="@../css/style.css"
-            xmlns="http://javafx.com/javafx/27.0.1.1"
-=======
-<BorderPane prefHeight="750.0" prefWidth="1200.0"
-            styleClass="root"
-            stylesheets="@../css/style.css"
-            xmlns="http://javafx.com/javafx/21"
->>>>>>> 192c693 (feat(view): add sprint 8 controls and event bindings)
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.unpri.charactermanager.controller.CharacterController">
-=======
 <BorderPane
     prefHeight="750"
     prefWidth="1200"
@@ -35,48 +19,9 @@
     xmlns="http://javafx.com/javafx/21"
     xmlns:fx="http://javafx.com/fxml/1"
     fx:controller="com.unpri.charactermanager.controller.CharacterController">
->>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
 
     <!-- HEADER -->
     <top>
-<<<<<<< HEAD
-<<<<<<< HEAD
-        <HBox alignment="CENTER_LEFT"
-              spacing="20"
-              style="-fx-background-color: #111827;">
-
-            <padding>
-                <Insets bottom="22" left="30" right="30" top="22"/>
-            </padding>
-
-            <VBox spacing="5">
-                <Label text="⚔ CHARACTER MANAGER"
-                       style="-fx-font-size: 25px;
-                              -fx-font-weight: bold;
-                              -fx-text-fill: #f8fafc;"/>
-
-                <Label text="HERO COLLECTION | RPG MANAGEMENT SYSTEM"
-                       style="-fx-font-size: 10px;
-                              -fx-text-fill: #a5b4fc;"/>
-            </VBox>
-
-            <Region HBox.hgrow="ALWAYS"/>
-
-            <Label text="SPRINT #8"
-                   style="-fx-background-color: #312e81;
-                          -fx-text-fill: #c7d2fe;
-                          -fx-padding: 10 18;
-                          -fx-background-radius: 20;
-                          -fx-font-weight: bold;"/>
-=======
-        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #111827;">
-            <padding><Insets bottom="22.0" left="30.0" right="30.0" top="22.0"/></padding>
-            <VBox spacing="5.0">
-                <Label text="⚔ CHARACTER MANAGER"
-                       style="-fx-font-size: 25px; -fx-font-weight: bold; -fx-text-fill: #f8fafc;"/>
-                <Label text="HERO COLLECTION | RPG MANAGEMENT SYSTEM"
-                       style="-fx-font-size: 10px; -fx-text-fill: #a5b4fc;"/>
-=======
         <HBox
             alignment="CENTER_LEFT"
             spacing="20"
@@ -101,15 +46,9 @@
                     text="HERO COLLECTION | RPG MANAGEMENT SYSTEM"
                     style="-fx-font-size: 10px;
                            -fx-text-fill: #a5b4fc;"/>
->>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
             </VBox>
 
             <Region HBox.hgrow="ALWAYS"/>
-<<<<<<< HEAD
-            <Label text="SPRINT #8"
-                   style="-fx-background-color: #312e81; -fx-text-fill: #c7d2fe; -fx-padding: 10 18; -fx-background-radius: 20; -fx-font-weight: bold;"/>
->>>>>>> 192c693 (feat(view): add sprint 8 controls and event bindings)
-=======
 
             <Label
                 text="SPRINT #8 - TP19"
@@ -118,106 +57,11 @@
                        -fx-padding: 10 18;
                        -fx-background-radius: 20;
                        -fx-font-weight: bold;"/>
->>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
         </HBox>
     </top>
 
     <!-- FORM INPUT -->
     <left>
-<<<<<<< HEAD
-<<<<<<< HEAD
-        <VBox prefWidth="310"
-              spacing="15"
-              style="-fx-background-color: #1e293b;">
-
-            <padding>
-                <Insets bottom="25" left="24" right="24" top="30"/>
-            </padding>
-
-            <Label text="CHARACTER CREATION"
-                   style="-fx-text-fill: #a5b4fc;
-                          -fx-font-size: 11px;
-                          -fx-font-weight: bold;"/>
-
-            <Label text="Create New Hero"
-                   style="-fx-text-fill: white;
-                          -fx-font-size: 23px;
-                          -fx-font-weight: bold;"/>
-
-            <Label text="Masukkan informasi karakter kamu."
-                   style="-fx-text-fill: #94a3b8;
-                          -fx-font-size: 12px;"/>
-
-            <Separator style="-fx-opacity: 0.35;"/>
-
-            <!-- NAMA -->
-            <Label text="NAMA KARAKTER"
-                   style="-fx-text-fill: #cbd5e1;
-                          -fx-font-weight: bold;
-                          -fx-font-size: 11px;"/>
-
-            <TextField fx:id="nameField"
-                       prefHeight="43"
-                       promptText="Masukkan nama hero..."
-                       onKeyPressed="#handleNameKey"
-                       style="-fx-background-color: #334155;
-                              -fx-text-fill: white;
-                              -fx-prompt-text-fill: #94a3b8;
-                              -fx-background-radius: 8;
-                              -fx-border-radius: 8;
-                              -fx-border-color: #475569;"/>
-
-            <!-- COUNTER DAN ERROR -->
-            <HBox alignment="CENTER_RIGHT" spacing="8">
-
-                <Label fx:id="errorLabel"
-                       style="-fx-text-fill: #f87171;
-                              -fx-font-size: 10px;"/>
-
-                <Region HBox.hgrow="ALWAYS"/>
-
-                <Label fx:id="nameCounter"
-                       text="0/20"
-                       style="-fx-text-fill: #a5b4fc;
-                              -fx-font-size: 10px;"/>
-            </HBox>
-
-            <!-- TYPE -->
-            <Label text="CLASS / TYPE"
-                   style="-fx-text-fill: #cbd5e1;
-                          -fx-font-weight: bold;
-                          -fx-font-size: 11px;"/>
-
-            <ComboBox fx:id="typeComboBox"
-                      maxWidth="Infinity"
-                      prefHeight="43"
-                      promptText="Pilih class hero..."
-                      style="-fx-background-color: #334155;"/>
-
-            <!-- LEVEL -->
-            <Label text="CHARACTER LEVEL"
-                   style="-fx-text-fill: #cbd5e1;
-                          -fx-font-weight: bold;
-                          -fx-font-size: 11px;"/>
-
-            <TextField fx:id="levelField"
-                       prefHeight="43"
-                       promptText="Level 1 - 99"
-                       style="-fx-background-color: #334155;
-                              -fx-text-fill: white;
-                              -fx-prompt-text-fill: #94a3b8;
-                              -fx-background-radius: 8;
-                              -fx-border-radius: 8;"/>
-=======
-        <VBox prefWidth="310.0" spacing="12.0" style="-fx-background-color: #1e293b;">
-            <padding><Insets bottom="25.0" left="24.0" right="24.0" top="30.0"/></padding>
-            <Label text="CHARACTER CREATION"
-                   style="-fx-text-fill: #a5b4fc; -fx-font-size: 11px; -fx-font-weight: bold;"/>
-            <Label text="Create New Hero"
-                   style="-fx-text-fill: white; -fx-font-size: 23px; -fx-font-weight: bold;"/>
-            <Label text="Masukkan informasi karakter kamu."
-                   style="-fx-text-fill: #94a3b8; -fx-font-size: 12px;"/>
-=======
         <VBox
             prefWidth="310"
             spacing="15"
@@ -248,7 +92,6 @@
                 style="-fx-text-fill: #94a3b8;
                        -fx-font-size: 12px;"/>
 
->>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
             <Separator style="-fx-opacity: 0.35;"/>
 
             <Label
@@ -277,59 +120,6 @@
                            -fx-font-size: 11px;"/>
             </HBox>
 
-<<<<<<< HEAD
-            <Label text="CLASS / TYPE"
-                   style="-fx-text-fill: #cbd5e1; -fx-font-weight: bold; -fx-font-size: 11px;"/>
-            <ComboBox fx:id="typeComboBox" maxWidth="Infinity" prefHeight="43.0"
-                      promptText="Pilih class hero..." style="-fx-background-color: #334155;"/>
->>>>>>> 192c693 (feat(view): add sprint 8 controls and event bindings)
-
-            <Label text="CHARACTER LEVEL"
-                   style="-fx-text-fill: #cbd5e1; -fx-font-weight: bold; -fx-font-size: 11px;"/>
-            <TextField fx:id="levelField" prefHeight="43.0" promptText="Level 1 - 99"
-                       style="-fx-background-color: #334155; -fx-text-fill: white; -fx-prompt-text-fill: #94a3b8; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #475569;"/>
-            <Label text="Masukkan level berupa angka dari 1 sampai 99."
-<<<<<<< HEAD
-                   style="-fx-text-fill: #94a3b8;
-                          -fx-font-size: 10px;"/>
-
-            <Region VBox.vgrow="ALWAYS"/>
-
-            <!-- SAVE -->
-            <Button fx:id="saveButton"
-                    maxWidth="Infinity"
-                    onAction="#handleSave"
-                    prefHeight="46"
-                    text="✚   SAVE CHARACTER"
-                    style="-fx-background-color: #6366f1;
-                           -fx-text-fill: white;
-                           -fx-font-weight: bold;
-                           -fx-background-radius: 9;
-                           -fx-cursor: hand;"/>
-
-            <!-- RESET -->
-            <Button maxWidth="Infinity"
-                    onAction="#handleReset"
-                    prefHeight="43"
-                    text="↻   RESET FORM"
-                    style="-fx-background-color: #334155;
-                           -fx-text-fill: #e2e8f0;
-                           -fx-font-weight: bold;
-                           -fx-background-radius: 9;
-                           -fx-cursor: hand;"/>
-
-=======
-                   style="-fx-text-fill: #94a3b8; -fx-font-size: 10px;"/>
-
-            <Region VBox.vgrow="ALWAYS"/>
-            <Button fx:id="saveButton" text="✚   SAVE CHARACTER"
-                    onAction="#handleSave" maxWidth="Infinity" prefHeight="46.0"
-                    style="-fx-background-color: #6366f1; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 9; -fx-cursor: hand;"/>
-            <Button text="↻   RESET FORM" onAction="#handleReset"
-                    maxWidth="Infinity" prefHeight="43.0"
-                    style="-fx-background-color: #334155; -fx-text-fill: #e2e8f0; -fx-font-weight: bold; -fx-background-radius: 9; -fx-cursor: hand;"/>
->>>>>>> 192c693 (feat(view): add sprint 8 controls and event bindings)
-=======
             <Label
                 fx:id="nameErrorLabel"
                 text=""
@@ -395,109 +185,17 @@
                        -fx-font-weight: bold;
                        -fx-background-radius: 9;
                        -fx-cursor: hand;"/>
->>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
         </VBox>
     </left>
 
     <!-- AREA KARAKTER -->
     <center>
-<<<<<<< HEAD
-<<<<<<< HEAD
-        <ScrollPane fitToWidth="true"
-                    hbarPolicy="NEVER"
-                    style="-fx-background: #0f162a;
-                           -fx-background-color: #0f172a;">
-
-            <content>
-                <VBox fx:id="characterContainer"
-                      spacing="18"
-                      style="-fx-background-color: #0f172a;">
-
-                    <padding>
-                        <Insets bottom="30" left="30" right="30" top="30"/>
-                    </padding>
-
-                    <Label text="YOUR HERO COLLECTION"
-                           style="-fx-text-fill: #a5b4fc;
-                                  -fx-font-size: 11px;
-                                  -fx-font-weight: bold;"/>
-
-                    <Label text="My Characters"
-                           style="-fx-text-fill: white;
-                                  -fx-font-size: 27px;
-                                  -fx-font-weight: bold;"/>
-
-                    <Label text="Kelola dan lihat seluruh karakter yang telah kamu tambahkan."
-                           style="-fx-text-fill: #94a3b8;
-                                  -fx-font-size: 13px;"/>
-
-                    <Separator style="-fx-opacity: 0.3;"/>
-
-                    <!-- FILTER DAN DELETE -->
-                    <HBox alignment="CENTER_LEFT"
-                          spacing="12">
-
-                        <Label text="FILTER CLASS:"
-                               style="-fx-text-fill: #cbd5e1;
-                                      -fx-font-weight: bold;
-                                      -fx-font-size: 11px;"/>
-
-                        <ComboBox fx:id="filterCombo"
-                                  onAction="#handleFilter"
-                                  prefWidth="150"
-                                  promptText="Semua"/>
-
-                        <Region HBox.hgrow="ALWAYS"/>
-
-                        <Button fx:id="deleteButton"
-                                text="DELETE SELECTED"
-                                onAction="#handleDelete"
-                                disable="true"
-                                style="-fx-background-color: #dc2626;
-                                       -fx-text-fill: white;
-                                       -fx-font-weight: bold;
-                                       -fx-background-radius: 7;
-                                       -fx-cursor: hand;"/>
-
-                    </HBox>
-
-                    <!-- EMPTY STATE -->
-                    <VBox fx:id="emptyStateContainer"
-                          alignment="CENTER"
-                          minHeight="250"
-                          spacing="12"
-                          style="-fx-background-color: #1e293b;
-                                 -fx-background-radius: 15;
-                                 -fx-border-color: #334155;
-                                 -fx-border-radius: 15;">
-
-                        <Label fx:id="emptyStateIcon"
-                               text="⚔"
-                               style="-fx-font-size: 55px;
-                                      -fx-text-fill: #818cf8;"/>
-
-                        <Label fx:id="emptyStateTitle"
-                               text="No Heroes Yet"
-                               style="-fx-font-size: 21px;
-                                      -fx-font-weight: bold;
-                                      -fx-text-fill: white;"/>
-
-                        <Label fx:id="emptyStateDescription"
-                               text="Tambahkan karakter pertamamu melalui form di sebelah kiri."
-                               style="-fx-font-size: 12px;
-                                      -fx-text-fill: #94a3b8;"/>
-
-=======
-        <ScrollPane fitToWidth="true" hbarPolicy="NEVER"
-                    style="-fx-background: #0f162a; -fx-background-color: #0f172a;">
-=======
         <ScrollPane
             fitToWidth="true"
             hbarPolicy="NEVER"
             style="-fx-background: #0f172a;
                    -fx-background-color: #0f172a;">
 
->>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
             <content>
                 <VBox
                     fx:id="characterContainer"
@@ -530,19 +228,6 @@
                                -fx-font-size: 13px;"/>
 
                     <Separator style="-fx-opacity: 0.3;"/>
-<<<<<<< HEAD
-                    <VBox fx:id="emptyStateContainer" alignment="CENTER" minHeight="250.0"
-                          spacing="12.0"
-                          style="-fx-background-color: #1e293b; -fx-background-radius: 15; -fx-border-color: #334155; -fx-border-radius: 15;">
-                        <Label fx:id="emptyStateIcon" text="⚔"
-                               style="-fx-font-size: 55px; -fx-text-fill: #818cf8;"/>
-                        <Label fx:id="emptyStateTitle" text="No Heroes Yet"
-                               style="-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: white;"/>
-                        <Label fx:id="emptyStateDescription"
-                               text="Tambahkan karakter pertamamu melalui form di sebelah kiri."
-                               style="-fx-font-size: 12px; -fx-text-fill: #94a3b8;"/>
->>>>>>> 192c693 (feat(view): add sprint 8 controls and event bindings)
-=======
 
                     <!-- FILTER -->
                     <HBox
@@ -608,7 +293,6 @@
                             text="Tambahkan karakter pertamamu melalui form di sebelah kiri."
                             style="-fx-font-size: 12px;
                                    -fx-text-fill: #94a3b8;"/>
->>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
                     </VBox>
 
                 </VBox>
@@ -618,47 +302,6 @@
 
     <!-- FOOTER / STATISTIK -->
     <bottom>
-<<<<<<< HEAD
-<<<<<<< HEAD
-        <HBox alignment="CENTER_LEFT"
-              spacing="30"
-              style="-fx-background-color: #111827;
-                     -fx-border-color: #334155;
-                     -fx-border-width: 1 0 0 0;">
-
-            <padding>
-                <Insets bottom="18" left="28" right="28" top="18"/>
-            </padding>
-
-            <Label fx:id="totalCharactersLabel"
-                   text="0 dari 0 karakter"
-                   style="-fx-text-fill: #e2e8f0;
-                          -fx-font-weight: bold;"/>
-
-            <Label fx:id="averageLevelLabel"
-                   text="AVERAGE LEVEL: 0"
-                   style="-fx-text-fill: #a5b4fc;
-                          -fx-font-weight: bold;"/>
-
-            <Region HBox.hgrow="ALWAYS"/>
-
-            <Label fx:id="versionLabel"
-                   text="CHARACTER MANAGER v0.8"
-                   style="-fx-text-fill: #64748b;
-                          -fx-font-size: 10px;"/>
-
-        </HBox>
-    </bottom>
-
-=======
-        <HBox alignment="CENTER_LEFT" spacing="30.0"
-              style="-fx-background-color: #111827; -fx-border-color: #334155; -fx-border-width: 1 0 0 0;">
-            <padding><Insets bottom="18.0" left="28.0" right="28.0" top="18.0"/></padding>
-            <Label fx:id="totalCharactersLabel" text="TOTAL HEROES: 0"
-                   style="-fx-text-fill: #e2e8f0; -fx-font-weight: bold;"/>
-            <Label fx:id="averageLevelLabel" text="AVERAGE LEVEL: 0"
-                   style="-fx-text-fill: #a5b4fc; -fx-font-weight: bold;"/>
-=======
         <HBox
             alignment="CENTER_LEFT"
             spacing="30"
@@ -686,7 +329,6 @@
                 style="-fx-text-fill: #a5b4fc;
                        -fx-font-weight: bold;"/>
 
->>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
             <Region HBox.hgrow="ALWAYS"/>
 
             <Label
@@ -697,10 +339,5 @@
 
         </HBox>
     </bottom>
-<<<<<<< HEAD
->>>>>>> 192c693 (feat(view): add sprint 8 controls and event bindings)
-</BorderPane>
-=======
 
 </BorderPane>
->>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
