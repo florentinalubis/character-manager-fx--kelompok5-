@@ -11,21 +11,12 @@ public class CharacterManagerApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
+        URL view = getClass().getResource(
+                "/com/charactermanager/view/CharacterView.fxml");
 
-
-        URL view = getClass().getResource("/view/CharacterView.fxml");
         if (view == null) {
             throw new IllegalStateException(
-                    "FXML resource not found: /view/CharacterView.fxml"
-                );
-        }
-
-        URL view = getClass().getResource("/com/charactermanager/view/CharacterView.fxml");
-        
-        if (view == null) {
-            throw new IllegalStateException(
-                "FXML resource not found: /com/charactermanager/view/CharacterView.fxml"
-            );
+                    "FXML resource not found: /com/charactermanager/view/CharacterView.fxml");
         }
 
         FXMLLoader loader = new FXMLLoader(view);
@@ -33,10 +24,8 @@ public class CharacterManagerApp extends Application {
 
         stage.setTitle("Character Manager - Sprint #8");
         stage.setScene(scene);
-
         stage.setMinWidth(1000);
         stage.setMinHeight(650);
-
         stage.show();
     }
 
