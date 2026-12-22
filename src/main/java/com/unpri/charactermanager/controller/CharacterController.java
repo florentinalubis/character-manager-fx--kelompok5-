@@ -3,6 +3,7 @@ package com.unpri.charactermanager.controller;
 import com.unpri.charactermanager.model.Character;
 import com.unpri.charactermanager.model.CharacterManager;
 import com.unpri.charactermanager.model.CharacterType;
+
 import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
@@ -13,23 +14,29 @@ import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import javafx.scene.input.MouseEvent;
 >>>>>>> d0c26c5 (feat(controller): implement sprint 8 event handling)
+=======
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
 import java.util.LinkedHashMap;
 >>>>>>> d0c26c5 (feat(controller): implement sprint 8 event handling)
+=======
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 
 public class CharacterController {
 
+<<<<<<< HEAD
     @FXML private TextField nameField;
     @FXML private ComboBox<CharacterType> typeComboBox;
     @FXML private TextField levelField;
@@ -69,21 +76,67 @@ public class CharacterController {
 >>>>>>> d0c26c5 (feat(controller): implement sprint 8 event handling)
 
     private final CharacterManager characterManager = new CharacterManager();
-    private final VBox characterList = new VBox(12);
-    private final Map<String, HBox> cardsByName = new LinkedHashMap<>();
-    private final Map<String, Button> deleteButtonsByName = new LinkedHashMap<>();
-    private String selectedCharacterName;
+=======
+    @FXML
+    private TextField nameField;
 
-    private static final String CARD_NORMAL =
-            "-fx-background-color: #1e293b; -fx-background-radius: 12; "
-          + "-fx-border-color: #334155; -fx-border-radius: 12; -fx-padding: 18;";
-    private static final String CARD_HOVER =
-            "-fx-background-color: #273449; -fx-background-radius: 12; "
-          + "-fx-border-color: #818cf8; -fx-border-radius: 12; -fx-padding: 18;";
-    private static final String CARD_SELECTED =
-            "-fx-background-color: #312e81; -fx-background-radius: 12; "
-          + "-fx-border-color: #a5b4fc; -fx-border-width: 2; "
-          + "-fx-border-radius: 12; -fx-padding: 18;";
+    @FXML
+    private ComboBox<CharacterType> typeComboBox;
+
+    @FXML
+    private TextField levelField;
+
+    @FXML
+    private ComboBox<String> filterCombo;
+
+    @FXML
+    private Label nameCounter;
+
+    @FXML
+    private Label nameErrorLabel;
+
+    @FXML
+    private Button saveButton;
+
+    @FXML
+    private VBox characterContainer;
+
+    @FXML
+    private VBox emptyStateContainer;
+
+    @FXML
+    private Label emptyStateIcon;
+
+    @FXML
+    private Label emptyStateTitle;
+
+    @FXML
+    private Label emptyStateDescription;
+
+    @FXML
+    private Label totalCharactersLabel;
+
+    @FXML
+    private Label averageLevelLabel;
+
+    @FXML
+    private Label versionLabel;
+
+    @FXML
+    private Label collectionCountLabel;
+
+    @FXML
+    private Label selectionStatusLabel;
+
+    private final CharacterManager characterManager =
+            new CharacterManager();
+
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
+    private final VBox characterList = new VBox(12);
+
+    private HBox selectedCard;
+    private Button selectedDeleteButton;
+    private String selectedCharacterName;
 
     private Character selectedCharacter;
 
@@ -111,6 +164,7 @@ public class CharacterController {
 
     @FXML
     public void initialize() {
+<<<<<<< HEAD
         typeComboBox.getItems().setAll(CharacterType.values());
 <<<<<<< HEAD
 
@@ -150,29 +204,74 @@ public class CharacterController {
 =======
         filterCombo.getItems().setAll("All", "WARRIOR", "MAGE", "ARCHER");
         filterCombo.setValue("All");
+=======
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
 
-        nameField.textProperty().addListener((observable, oldValue, newValue) -> {
-            String value = newValue == null ? "" : newValue;
-            nameCounter.setText(value.length() + "/20");
-            saveButton.setDisable(value.trim().isEmpty());
-            errorLabel.setText("");
-        });
+        typeComboBox.getItems().setAll(
+                CharacterType.values()
+        );
 
-        // Custom behavior: Enter pada field level menyimpan form.
-        levelField.setOnAction(event -> handleSave());
+        filterCombo.getItems().setAll(
+                "Semua",
+                "WARRIOR",
+                "MAGE",
+                "ARCHER"
+        );
+
+        filterCombo.setValue("Semua");
 
         characterContainer.getChildren().add(characterList);
+<<<<<<< HEAD
         versionLabel.setText("CHARACTER MANAGER v0.8 | SPRINT #8");
         selectedStatusLabel.setText("Belum ada karakter dipilih");
         saveButton.setDisable(true);
 >>>>>>> d0c26c5 (feat(controller): implement sprint 8 event handling)
+=======
+
+        versionLabel.setText("CHARACTER MANAGER TP19");
+
+        selectionStatusLabel.setText(
+                "Belum ada karakter yang dipilih."
+        );
+
+        // Mengatur penghitung dan validasi nama.
+        nameField.textProperty().addListener(
+                (observable, oldValue, newValue) ->
+                        updateNameCounter(newValue)
+        );
+
+        // Tombol Enter pada level akan menjalankan Save.
+        levelField.setOnAction(event -> handleSave());
+
+        updateNameCounter(nameField.getText());
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
 
         refreshCharacterList();
         updateStatistics();
     }
 
+    private void updateNameCounter(String name) {
+
+        if (name == null) {
+            name = "";
+        }
+
+        nameCounter.setText(
+                name.length() + "/20"
+        );
+
+        boolean invalid =
+                name.trim().isEmpty() || name.length() > 20;
+
+        saveButton.setDisable(invalid);
+
+        // Error dihapus saat pengguna mulai mengetik.
+        nameErrorLabel.setText("");
+    }
+
     @FXML
     private void handleSave() {
+<<<<<<< HEAD
 <<<<<<< HEAD
 
         String name = nameField.getText();
@@ -185,31 +284,62 @@ public class CharacterController {
         String name = nameField.getText() == null ? "" : nameField.getText().trim();
         CharacterType type = typeComboBox.getValue();
         String levelText = levelField.getText();
+=======
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
 
-        if (name.isEmpty()) {
-            showError("Nama karakter wajib diisi.");
+        String name = nameField.getText();
+
+        if (name == null || name.trim().isEmpty()) {
+            nameErrorLabel.setText(
+                    "Nama karakter wajib diisi."
+            );
             nameField.requestFocus();
             return;
         }
+
+        name = name.trim();
+
         if (name.length() > 20) {
+<<<<<<< HEAD
             showError("Nama karakter maksimal 20 karakter.");
 >>>>>>> d0c26c5 (feat(controller): implement sprint 8 event handling)
+=======
+            nameErrorLabel.setText(
+                    "Nama maksimal 20 karakter."
+            );
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
             nameField.requestFocus();
             return;
         }
+
+        CharacterType type = typeComboBox.getValue();
+
         if (type == null) {
-            showError("Silakan pilih class karakter.");
+            showAlert(
+                    Alert.AlertType.WARNING,
+                    "Validasi",
+                    "Silakan pilih class karakter."
+            );
             typeComboBox.requestFocus();
             return;
         }
+
+        String levelText = levelField.getText();
+
         if (levelText == null || levelText.trim().isEmpty()) {
-            showError("Level karakter wajib diisi.");
+            showAlert(
+                    Alert.AlertType.WARNING,
+                    "Validasi",
+                    "Level karakter wajib diisi."
+            );
             levelField.requestFocus();
             return;
         }
 
         try {
+
             int level = Integer.parseInt(levelText.trim());
+<<<<<<< HEAD
 <<<<<<< HEAD
 
             Character character = new Character(
@@ -221,12 +351,32 @@ public class CharacterController {
 =======
             Character character = new Character(name, type, level);
 >>>>>>> d0c26c5 (feat(controller): implement sprint 8 event handling)
+=======
+
+            if (level < 1 || level > 99) {
+                showAlert(
+                        Alert.AlertType.WARNING,
+                        "Validasi Level",
+                        "Level harus berada di antara 1 sampai 99."
+                );
+                levelField.requestFocus();
+                return;
+            }
+
+            Character character =
+                    new Character(name, type, level);
+
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
             characterManager.addCharacter(character);
 
-            resetForm();
             refreshCharacterList();
             updateStatistics();
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+
+            resetForm();
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
 
             showAlert(
                     Alert.AlertType.INFORMATION,
@@ -236,6 +386,7 @@ public class CharacterController {
 
         } catch (NumberFormatException e) {
 
+<<<<<<< HEAD
             showError("Level harus berupa angka.");
             levelField.requestFocus();
 
@@ -251,6 +402,23 @@ public class CharacterController {
         } catch (IllegalArgumentException exception) {
             showError(exception.getMessage());
 >>>>>>> d0c26c5 (feat(controller): implement sprint 8 event handling)
+=======
+            showAlert(
+                    Alert.AlertType.ERROR,
+                    "Kesalahan",
+                    "Level harus berupa angka."
+            );
+
+            levelField.requestFocus();
+
+        } catch (IllegalArgumentException e) {
+
+            showAlert(
+                    Alert.AlertType.ERROR,
+                    "Gagal Menambahkan",
+                    e.getMessage()
+            );
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
         }
     }
 
@@ -259,6 +427,7 @@ public class CharacterController {
         resetForm();
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     // Mengosongkan form.
     private void resetForm() {
@@ -332,18 +501,23 @@ public class CharacterController {
                     createCharacterCard(character)
             );
 =======
+=======
+    // Reset form setelah Save atau tombol Escape.
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
     private void resetForm() {
+
         nameField.clear();
         typeComboBox.getSelectionModel().clearSelection();
         levelField.clear();
-        errorLabel.setText("");
-        nameCounter.setText("0/20");
-        saveButton.setDisable(true);
+
+        nameErrorLabel.setText("");
         nameField.requestFocus();
     }
 
+    // Event keyboard Escape pada kolom nama.
     @FXML
     private void handleNameKey(KeyEvent event) {
+
         if (event.getCode() == KeyCode.ESCAPE) {
             resetForm();
             event.consume();
@@ -363,58 +537,118 @@ public class CharacterController {
         );
     }
 
+    // Filter karakter berdasarkan tipe.
     @FXML
     private void handleFilter() {
-        if (filterCombo == null || filterCombo.getValue() == null) {
-            return;
-        }
+
+        selectedCard = null;
+        selectedDeleteButton = null;
         selectedCharacterName = null;
-        selectedStatusLabel.setText("Belum ada karakter dipilih");
+
+        selectionStatusLabel.setText(
+                "Belum ada karakter yang dipilih."
+        );
+
         refreshCharacterList();
     }
 
     private void refreshCharacterList() {
-        characterList.getChildren().clear();
-        cardsByName.clear();
-        deleteButtonsByName.clear();
 
-        String selectedFilter = filterCombo == null ? "All" : filterCombo.getValue();
-        CharacterType filterType = "All".equals(selectedFilter)
-                ? null : CharacterType.valueOf(selectedFilter);
-        List<Character> visibleCharacters = characterManager.findByType(filterType);
+        characterList.getChildren().clear();
+
+        String selectedFilter = filterCombo.getValue();
+
+        List<Character> characters;
+
+        if (selectedFilter == null
+                || selectedFilter.equals("Semua")) {
+
+            characters = characterManager.getAllCharacters();
+
+        } else {
+
+            CharacterType type =
+                    CharacterType.valueOf(selectedFilter);
+
+            // Pencarian filter dilakukan oleh Model.
+            characters = characterManager.findByType(type);
+        }
+
         int total = characterManager.getTotalCharacters();
 
-        collectionCountLabel.setText(visibleCharacters.size() + " dari " + total + " karakter");
+        collectionCountLabel.setText(
+                characters.size() + " dari " + total + " karakter"
+        );
 
-        boolean isEmpty = visibleCharacters.isEmpty();
+        boolean isEmpty = characters.isEmpty();
+
         emptyStateContainer.setVisible(isEmpty);
         emptyStateContainer.setManaged(isEmpty);
+
         if (isEmpty) {
+
             emptyStateIcon.setText("⚔");
-            emptyStateTitle.setText(total == 0 ? "No Heroes Yet" : "Tidak ada karakter");
-            emptyStateDescription.setText(total == 0
-                    ? "Tambahkan karakter pertamamu melalui form di sebelah kiri."
-                    : "Tidak ada karakter untuk filter yang dipilih.");
+            emptyStateTitle.setText("No Heroes Yet");
+
+            emptyStateDescription.setText(
+                    "Tidak ada karakter yang sesuai dengan filter."
+            );
         }
 
-        for (Character character : visibleCharacters) {
-            characterList.getChildren().add(createCharacterCard(character));
+        for (Character character : characters) {
+
+            HBox card = createCharacterCard(character);
+
+            characterList.getChildren().add(card);
         }
-        updateCardSelectionStyles();
     }
 
     private HBox createCharacterCard(Character character) {
+
         HBox card = new HBox(15);
+
         card.setAlignment(Pos.CENTER_LEFT);
+<<<<<<< HEAD
 <<<<<<< HEAD
         card.setStyle(NORMAL_STYLE);
 =======
         card.setStyle(CARD_NORMAL);
 >>>>>>> d0c26c5 (feat(controller): implement sprint 8 event handling)
+=======
+
+        String normalStyle =
+                "-fx-background-color: #1e293b;" +
+                "-fx-background-radius: 12;" +
+                "-fx-border-color: #334155;" +
+                "-fx-border-radius: 12;" +
+                "-fx-padding: 18;";
+
+        String hoverStyle =
+                "-fx-background-color: #334155;" +
+                "-fx-background-radius: 12;" +
+                "-fx-border-color: #818cf8;" +
+                "-fx-border-radius: 12;" +
+                "-fx-padding: 18;";
+
+        String selectedStyle =
+                "-fx-background-color: #312e81;" +
+                "-fx-background-radius: 12;" +
+                "-fx-border-color: #818cf8;" +
+                "-fx-border-width: 2;" +
+                "-fx-border-radius: 12;" +
+                "-fx-padding: 18;";
+
+        card.setStyle(normalStyle);
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
 
         VBox details = new VBox(7);
+
         Label nameLabel = new Label(character.getName());
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
         nameLabel.setStyle(
                 "-fx-text-fill: white;" +
                 "-fx-font-size: 18px;" +
@@ -424,6 +658,10 @@ public class CharacterController {
         Label typeLabel = new Label(
                 "CLASS: " + character.getType()
         );
+<<<<<<< HEAD
+=======
+
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
         typeLabel.setStyle(
                 "-fx-text-fill: #a5b4fc;" +
                 "-fx-font-size: 12px;"
@@ -432,6 +670,10 @@ public class CharacterController {
         Label levelLabel = new Label(
                 "LEVEL: " + character.getLevel()
         );
+<<<<<<< HEAD
+=======
+
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
         levelLabel.setStyle(
                 "-fx-text-fill: #94a3b8;" +
                 "-fx-font-size: 12px;"
@@ -443,6 +685,7 @@ public class CharacterController {
                 levelLabel
         );
 
+<<<<<<< HEAD
         HBox.setHgrow(details, Priority.ALWAYS);
 
         card.getChildren().add(details);
@@ -487,34 +730,99 @@ public class CharacterController {
         Label levelLabel = new Label("LEVEL: " + character.getLevel());
         levelLabel.setStyle("-fx-text-fill: #94a3b8; -fx-font-size: 12px;");
         details.getChildren().addAll(nameLabel, typeLabel, levelLabel);
+=======
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
         HBox.setHgrow(details, Priority.ALWAYS);
 
         Button deleteButton = new Button("DELETE");
+
         deleteButton.setDisable(true);
-        deleteButton.setStyle("-fx-background-color: #dc2626; -fx-text-fill: white; "
-                + "-fx-font-weight: bold; -fx-background-radius: 7; -fx-cursor: hand;");
-        deleteButton.setOnMouseClicked(MouseEvent::consume);\n        deleteButton.setOnAction(event -> deleteSelectedCharacter(character.getName()));
 
-        card.getChildren().addAll(details, deleteButton);
-        cardsByName.put(character.getName(), card);
-        deleteButtonsByName.put(character.getName(), deleteButton);
+        deleteButton.setStyle(
+                "-fx-background-color: #dc2626;" +
+                "-fx-text-fill: white;" +
+                "-fx-font-weight: bold;" +
+                "-fx-background-radius: 7;" +
+                "-fx-cursor: hand;"
+        );
 
+        // Memilih kartu.
+        card.setOnMouseClicked(event -> {
+
+            selectCard(
+                    card,
+                    deleteButton,
+                    character,
+                    selectedStyle,
+                    normalStyle
+            );
+
+            // Double-click mengisi kolom nama.
+            if (event.getClickCount() == 2) {
+                nameField.setText(character.getName());
+                nameField.requestFocus();
+                nameField.positionCaret(
+                        nameField.getText().length()
+                );
+            }
+        });
+
+        // Hover tidak menimpa warna kartu terpilih.
         card.setOnMouseEntered(event -> {
-            if (!character.getName().equals(selectedCharacterName)) {
-                card.setStyle(CARD_HOVER);
+
+            if (card != selectedCard) {
+                card.setStyle(hoverStyle);
             }
         });
+
         card.setOnMouseExited(event -> {
-            if (!character.getName().equals(selectedCharacterName)) {
-                card.setStyle(CARD_NORMAL);
+
+            if (card != selectedCard) {
+                card.setStyle(normalStyle);
             }
         });
+<<<<<<< HEAD
         card.setOnMouseClicked(event -> handleCardClick(event, character));
 >>>>>>> d0c26c5 (feat(controller): implement sprint 8 event handling)
+=======
+
+        // Delete hanya aktif untuk kartu yang dipilih.
+        deleteButton.setOnAction(event -> {
+
+            if (card != selectedCard) {
+                return;
+            }
+
+            boolean removed =
+                    characterManager.removeCharacter(
+                            character.getName()
+                    );
+
+            if (removed) {
+
+                selectedCard = null;
+                selectedDeleteButton = null;
+                selectedCharacterName = null;
+
+                selectionStatusLabel.setText(
+                        "Karakter berhasil dihapus."
+                );
+
+                refreshCharacterList();
+                updateStatistics();
+            }
+        });
+
+        card.getChildren().addAll(
+                details,
+                deleteButton
+        );
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
 
         return card;
     }
 
+<<<<<<< HEAD
 <<<<<<< HEAD
     // Memilih satu kartu karakter.
     private void selectCharacter(
@@ -584,24 +892,26 @@ public class CharacterController {
 =======
     private void handleCardClick(MouseEvent event, Character character) {
         String name = character.getName();
+=======
+    private void selectCard(
+            HBox card,
+            Button deleteButton,
+            Character character,
+            String selectedStyle,
+            String normalStyle
+    ) {
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
 
-        if (event.getClickCount() == 2) {
-            selectedCharacterName = name;
-            nameField.setText(name);
-            nameField.requestFocus();
-            nameField.positionCaret(nameField.getText().length());
-        } else if (name.equals(selectedCharacterName)) {
-            selectedCharacterName = null;
-        } else {
-            selectedCharacterName = name;
+        // Kembalikan tampilan kartu sebelumnya.
+        if (selectedCard != null) {
+            selectedCard.setStyle(normalStyle);
         }
 
-        selectedStatusLabel.setText(selectedCharacterName == null
-                ? "Belum ada karakter dipilih"
-                : "Dipilih: " + selectedCharacterName);
-        updateCardSelectionStyles();
-    }
+        if (selectedDeleteButton != null) {
+            selectedDeleteButton.setDisable(true);
+        }
 
+<<<<<<< HEAD
     private void updateCardSelectionStyles() {
         for (Map.Entry<String, HBox> entry : cardsByName.entrySet()) {
             boolean selected = entry.getKey().equals(selectedCharacterName);
@@ -613,35 +923,50 @@ public class CharacterController {
         }
     }
 >>>>>>> d0c26c5 (feat(controller): implement sprint 8 event handling)
+=======
+        selectedCard = card;
+        selectedDeleteButton = deleteButton;
+        selectedCharacterName = character.getName();
+>>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
 
-    private void deleteSelectedCharacter(String name) {
-        if (selectedCharacterName == null || !selectedCharacterName.equals(name)) {
-            return;
-        }
-        boolean removed = characterManager.removeCharacter(name);
-        if (removed) {
-            selectedCharacterName = null;
-            selectedStatusLabel.setText("Belum ada karakter dipilih");
-            refreshCharacterList();
-            updateStatistics();
-        }
+        selectedCard.setStyle(selectedStyle);
+        selectedDeleteButton.setDisable(false);
+
+        selectionStatusLabel.setText(
+                "Dipilih: " + selectedCharacterName
+        );
     }
 
     private void updateStatistics() {
-        totalCharactersLabel.setText("TOTAL HEROES: " + characterManager.getTotalCharacters());
-        averageLevelLabel.setText("AVERAGE LEVEL: "
-                + String.format(Locale.US, "%.1f", characterManager.getAverageLevel()));
+
+        int total =
+                characterManager.getTotalCharacters();
+
+        double average =
+                characterManager.getAverageLevel();
+
+        totalCharactersLabel.setText(
+                "TOTAL HEROES: " + total
+        );
+
+        averageLevelLabel.setText(
+                "AVERAGE LEVEL: " +
+                String.format(Locale.US, "%.1f", average)
+        );
     }
 
-    private void showError(String message) {
-        errorLabel.setText(message);
-    }
+    private void showAlert(
+            Alert.AlertType type,
+            String title,
+            String message
+    ) {
 
-    private void showAlert(Alert.AlertType type, String title, String message) {
         Alert alert = new Alert(type);
+
         alert.setTitle(title);
         alert.setHeaderText(null);
         alert.setContentText(message);
+
         alert.showAndWait();
     }
 }
