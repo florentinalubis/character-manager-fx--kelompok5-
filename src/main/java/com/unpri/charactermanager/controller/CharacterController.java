@@ -1,3 +1,4 @@
+
 package com.unpri.charactermanager.controller;
 
 import com.unpri.charactermanager.model.Character;
@@ -11,13 +12,24 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 
+import java.util.List;
 import java.util.Locale;
+import java.util.HashMap;
+import java.util.Map;
 
 public class CharacterController {
+
+    // =========================
+    // VIEW COMPONENTS
+    // =========================
 
     @FXML
     private TextField nameField;
@@ -27,6 +39,24 @@ public class CharacterController {
 
     @FXML
     private TextField levelField;
+
+    @FXML
+    private ComboBox<String> filterCombo;
+
+    @FXML
+    private Label nameCounter;
+
+    @FXML
+    private Label errorLabel;
+
+    @FXML
+    private Label selectedStatusLabel;
+
+    @FXML
+    private Label collectionCountLabel;
+
+    @FXML
+    private Button saveButton;
 
     @FXML
     private VBox characterContainer;
@@ -52,74 +82,146 @@ public class CharacterController {
     @FXML
     private Label versionLabel;
 
+    // =========================
+    // MODEL
+    // =========================
+
     private final CharacterManager characterManager =
             new CharacterManager();
 
     private final VBox characterList = new VBox(12);
 
+    private String selectedCharacterName = null;
+
+    private final Map<String, HBox> cardsByName =
+            new HashMap<>();
+
+    private final Map<String, Button> deleteButtonsByName =
+            new HashMap<>();
+
+    // =========================
+    // CARD STYLES
+    // =========================
+
+    private static final String CARD_NORMAL =
+            "-fx-background-color: #1e293b;" +
+            "-fx-background-radius: 12;" +
+            "-fx-border-color: #334155;" +
+            "-fx-border-radius: 12;" +
+            "-fx-padding: 18;";
+
+    private static final String CARD_HOVER =
+            "-fx-background-color: #334155;" +
+            "-fx-background-radius: 12;" +
+            "-fx-border-color: #818cf8;" +
+            "-fx-border-radius: 12;" +
+            "-fx-padding: 18;";
+
+    private static final String CARD_SELECTED =
+            "-fx-background-color: #312e81;" +
+            "-fx-background-radius: 12;" +
+            "-fx-border-color: #a5b4fc;" +
+            "-fx-border-width: 2;" +
+            "-fx-border-radius: 12;" +
+            "-fx-padding: 18;";
+
+    // =========================
+    // INITIALIZE
+    // =========================
+
     @FXML
     public void initialize() {
 
-        typeComboBox.getItems().setAll(CharacterType.values());
+        typeComboBox.getItems().setAll(
+                CharacterType.values()
+        );
+
+        filterCombo.getItems().clear();
+        filterCombo.getItems().add("All");
+
+        for (CharacterType type : CharacterType.values()) {
+            filterCombo.getItems().add(type.name());
+        }
+
+        filterCombo.setValue("All");
+
+        // Maksimal nama 20 karakter
+        nameField.setTextFormatter(
+                new TextFormatter<String>(change ->
+                        change.getControlNewText().length() <= 20
+                                ? change
+                                : null
+                )
+        );
+
+        // ChangeListener nama
+        nameField.textProperty().addListener(
+                (observable, oldValue, newValue) -> {
+
+                    String value =
+                            newValue == null ? "" : newValue;
+
+                    nameCounter.setText(
+                            value.length() + "/20"
+                    );
+
+                    saveButton.setDisable(
+                            value.trim().isEmpty()
+                    );
+
+                    errorLabel.setText("");
+                }
+        );
+
+        // Mini-challenge: Enter untuk menyimpan
         levelField.setOnAction(event -> handleSave());
 
-        // Membuat area daftar karakter
         characterContainer.getChildren().add(characterList);
 
-        versionLabel.setText("CHARACTER MANAGER v1.0");
+        versionLabel.setText("CHARACTER MANAGER v0.8");
+
+        nameCounter.setText("0/20");
+        saveButton.setDisable(true);
 
         refreshCharacterList();
         updateStatistics();
     }
 
+    // =========================
+    // SAVE CHARACTER
+    // =========================
+
     @FXML
     private void handleSave() {
 
-        String name = nameField.getText();
-        if (name != null) {
-            name = name.trim();
-        }
-        CharacterType type = typeComboBox.getValue();
-        String levelText = levelField.getText();
+        String name = nameField.getText().trim();
 
-        if (name == null || name.isEmpty()) {
-            showAlert(
-                    Alert.AlertType.WARNING,
-                    "Validasi",
-                    "Nama karakter wajib diisi."
-            );
-            nameField.requestFocus();
+        CharacterType type = typeComboBox.getValue();
+
+        String levelText = levelField.getText().trim();
+
+        if (!validateName(name)) {
             return;
         }
 
         if (type == null) {
-            showAlert(
-                    Alert.AlertType.WARNING,
-                    "Validasi",
-                    "Silakan pilih class karakter."
-            );
+            showError("Silakan pilih class karakter.");
             typeComboBox.requestFocus();
             return;
         }
 
-        if (levelText == null || levelText.trim().isEmpty()) {
-            showAlert(
-                    Alert.AlertType.WARNING,
-                    "Validasi",
-                    "Level karakter wajib diisi."
-            );
+        if (levelText.isEmpty()) {
+            showError("Level karakter wajib diisi.");
             levelField.requestFocus();
             return;
         }
 
         try {
 
-            int level = Integer.parseInt(levelText.trim());
+            int level = Integer.parseInt(levelText);
 
             if (level < 1 || level > 99) {
-                showAlert(
-                        Alert.AlertType.WARNING,
-                        "Validasi Level",
+                showError(
                         "Level harus berada di antara 1 sampai 99."
                 );
                 levelField.requestFocus();
@@ -127,13 +229,15 @@ public class CharacterController {
             }
 
             Character character =
-                    new Character(name.trim(), type, level);
+                    new Character(name, type, level);
 
             characterManager.addCharacter(character);
 
+            // Reset form setelah berhasil menyimpan
+            resetForm();
+
             refreshCharacterList();
             updateStatistics();
-            clearForm();
 
             showAlert(
                     Alert.AlertType.INFORMATION,
@@ -143,83 +247,203 @@ public class CharacterController {
 
         } catch (NumberFormatException e) {
 
-            showAlert(
-                    Alert.AlertType.ERROR,
-                    "Kesalahan",
-                    "Level harus berupa angka."
-            );
-
+            showError("Level harus berupa angka.");
             levelField.requestFocus();
 
         } catch (IllegalArgumentException e) {
 
-            showAlert(
-                    Alert.AlertType.ERROR,
-                    "Gagal Menambahkan",
-                    e.getMessage()
-            );
+            showError(e.getMessage());
         }
     }
 
-    @FXML
-    private void handleReset() {
+    // =========================
+    // NAME VALIDATION
+    // =========================
 
-        clearForm();
+    private boolean validateName(String name) {
+
+        if (name == null || name.trim().isEmpty()) {
+            showError("Nama karakter wajib diisi.");
+            nameField.requestFocus();
+            return false;
+        }
+
+        if (name.length() > 20) {
+            showError("Nama maksimal 20 karakter.");
+            nameField.requestFocus();
+            return false;
+        }
+
+        if (characterManager.isNameTaken(name)) {
+            showError("Nama karakter sudah digunakan.");
+            nameField.requestFocus();
+            return false;
+        }
+
+        return true;
     }
 
-    private void clearForm() {
+    // =========================
+    // RESET FORM
+    // =========================
+
+    @FXML
+    private void handleReset() {
+        resetForm();
+    }
+
+    private void resetForm() {
 
         nameField.clear();
-        typeComboBox.getSelectionModel().clearSelection();
+
+        typeComboBox.getSelectionModel()
+                .clearSelection();
+
         levelField.clear();
+
+        errorLabel.setText("");
+
+        selectedCharacterName = null;
+
+        selectedStatusLabel.setText(
+                "Belum ada karakter dipilih"
+        );
+
+        nameCounter.setText("0/20");
+
+        saveButton.setDisable(true);
+
+        updateCardSelectionStyles();
 
         nameField.requestFocus();
     }
+
+    // =========================
+    // ESCAPE KEY EVENT
+    // =========================
+
+    @FXML
+    private void handleNameKey(KeyEvent event) {
+
+        if (event.getCode() == KeyCode.ESCAPE) {
+
+            resetForm();
+
+            event.consume();
+        }
+    }
+
+    // =========================
+    // FILTER ROLE
+    // =========================
+
+    @FXML
+    private void handleFilter() {
+
+        if (filterCombo == null ||
+                filterCombo.getValue() == null) {
+            return;
+        }
+
+        selectedCharacterName = null;
+
+        selectedStatusLabel.setText(
+                "Belum ada karakter dipilih"
+        );
+
+        refreshCharacterList();
+    }
+
+    // =========================
+    // REFRESH CHARACTER LIST
+    // =========================
 
     private void refreshCharacterList() {
 
         characterList.getChildren().clear();
 
-        boolean isEmpty =
-                characterManager.getTotalCharacters() == 0;
+        cardsByName.clear();
+        deleteButtonsByName.clear();
+
+        String selectedFilter = filterCombo.getValue();
+
+        List<Character> visibleCharacters;
+
+        if (selectedFilter == null ||
+                selectedFilter.equals("All")) {
+
+            visibleCharacters =
+                    characterManager.getAllCharacters();
+
+        } else {
+
+            try {
+
+                CharacterType type =
+                        CharacterType.valueOf(selectedFilter);
+
+                // Pencarian dilakukan oleh Model
+                visibleCharacters =
+                        characterManager.findByType(type);
+
+            } catch (IllegalArgumentException e) {
+
+                visibleCharacters =
+                        characterManager.getAllCharacters();
+            }
+        }
+
+        boolean isEmpty = visibleCharacters.isEmpty();
 
         emptyStateContainer.setVisible(isEmpty);
         emptyStateContainer.setManaged(isEmpty);
 
         if (isEmpty) {
+
             emptyStateIcon.setText("⚔");
             emptyStateTitle.setText("No Heroes Yet");
+
             emptyStateDescription.setText(
-                    "Tambahkan karakter pertamamu melalui form di sebelah kiri."
+                    "Belum ada karakter pada filter ini."
             );
         }
 
-        for (Character character :
-                characterManager.getAllCharacters()) {
+        for (Character character : visibleCharacters) {
 
             characterList.getChildren().add(
                     createCharacterCard(character)
             );
         }
+
+        collectionCountLabel.setText(
+                visibleCharacters.size()
+                        + " dari "
+                        + characterManager.getTotalCharacters()
+                        + " karakter"
+        );
     }
 
+    // =========================
+    // CREATE CHARACTER CARD
+    // =========================
+
     private HBox createCharacterCard(Character character) {
+
+        String name = character.getName();
 
         HBox card = new HBox(15);
 
         card.setAlignment(Pos.CENTER_LEFT);
 
         card.setStyle(
-                "-fx-background-color: #1e293b;" +
-                "-fx-background-radius: 12;" +
-                "-fx-border-color: #334155;" +
-                "-fx-border-radius: 12;" +
-                "-fx-padding: 18;"
+                name.equals(selectedCharacterName)
+                        ? CARD_SELECTED
+                        : CARD_NORMAL
         );
 
         VBox details = new VBox(7);
 
-        Label nameLabel = new Label(character.getName());
+        Label nameLabel = new Label(name);
 
         nameLabel.setStyle(
                 "-fx-text-fill: white;" +
@@ -253,7 +477,7 @@ public class CharacterController {
 
         HBox.setHgrow(details, Priority.ALWAYS);
 
-        Button deleteButton = new Button("DELETE");
+        Button deleteButton = new Button("HAPUS");
 
         deleteButton.setStyle(
                 "-fx-background-color: #dc2626;" +
@@ -263,23 +487,156 @@ public class CharacterController {
                 "-fx-cursor: hand;"
         );
 
+        // Hapus hanya aktif saat kartu dipilih
+        deleteButton.setDisable(
+                !name.equals(selectedCharacterName)
+        );
+
         deleteButton.setOnAction(event -> {
 
-            boolean removed =
-                    characterManager.removeCharacter(
-                            character.getName()
-                    );
+            handleDelete(name);
 
-            if (removed) {
-                refreshCharacterList();
-                updateStatistics();
+            event.consume();
+        });
+
+        card.getChildren().addAll(
+                details,
+                deleteButton
+        );
+
+        // Hover masuk
+        card.setOnMouseEntered(event -> {
+
+            if (!name.equals(selectedCharacterName)) {
+                card.setStyle(CARD_HOVER);
             }
         });
 
-        card.getChildren().addAll(details, deleteButton);
+        // Hover keluar
+        card.setOnMouseExited(event -> {
+
+            if (!name.equals(selectedCharacterName)) {
+                card.setStyle(CARD_NORMAL);
+            }
+        });
+
+        // Klik dan klik ganda
+        card.setOnMouseClicked(event ->
+                handleCardClick(event, character)
+        );
+
+        cardsByName.put(name, card);
+        deleteButtonsByName.put(name, deleteButton);
 
         return card;
     }
+
+    // =========================
+    // CARD CLICK EVENT
+    // =========================
+
+    private void handleCardClick(
+            MouseEvent event,
+            Character character) {
+
+        String name = character.getName();
+
+        if (event.getClickCount() == 2) {
+
+            selectedCharacterName = name;
+
+            nameField.setText(name);
+
+            nameField.requestFocus();
+
+            nameField.positionCaret(
+                    nameField.getText().length()
+            );
+
+        } else if (name.equals(selectedCharacterName)) {
+
+            selectedCharacterName = null;
+
+        } else {
+
+            selectedCharacterName = name;
+        }
+
+        updateCardSelectionStyles();
+
+        selectedStatusLabel.setText(
+                selectedCharacterName == null
+                        ? "Belum ada karakter dipilih"
+                        : "Karakter dipilih: " +
+                          selectedCharacterName
+        );
+    }
+
+    // =========================
+    // UPDATE CARD SELECTION
+    // =========================
+
+    private void updateCardSelectionStyles() {
+
+        for (Map.Entry<String, HBox> entry :
+                cardsByName.entrySet()) {
+
+            boolean selected =
+                    entry.getKey().equals(
+                            selectedCharacterName
+                    );
+
+            entry.getValue().setStyle(
+                    selected
+                            ? CARD_SELECTED
+                            : CARD_NORMAL
+            );
+
+            Button deleteButton =
+                    deleteButtonsByName.get(entry.getKey());
+
+            if (deleteButton != null) {
+                deleteButton.setDisable(!selected);
+            }
+        }
+    }
+
+    // =========================
+    // DELETE CHARACTER
+    // =========================
+
+    private void handleDelete(String name) {
+
+        if (selectedCharacterName == null ||
+                !selectedCharacterName.equals(name)) {
+            return;
+        }
+
+        boolean removed =
+                characterManager.removeCharacter(name);
+
+        if (removed) {
+
+            selectedCharacterName = null;
+
+            selectedStatusLabel.setText(
+                    "Belum ada karakter dipilih"
+            );
+
+            refreshCharacterList();
+            updateStatistics();
+
+            showAlert(
+                    Alert.AlertType.INFORMATION,
+                    "Berhasil",
+                    "Karakter berhasil dihapus."
+            );
+        }
+    }
+
+    // =========================
+    // STATISTICS
+    // =========================
 
     private void updateStatistics() {
 
@@ -299,11 +656,22 @@ public class CharacterController {
         );
     }
 
+    // =========================
+    // ERROR MESSAGE
+    // =========================
+
+    private void showError(String message) {
+        errorLabel.setText(message);
+    }
+
+    // =========================
+    // ALERT
+    // =========================
+
     private void showAlert(
             Alert.AlertType type,
             String title,
-            String message
-    ) {
+            String message) {
 
         Alert alert = new Alert(type);
 

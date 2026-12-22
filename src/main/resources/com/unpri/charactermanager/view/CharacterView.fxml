@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane
+    prefHeight="750"
+    prefWidth="1200"
+    styleClass="root"
+    stylesheets="@../css/style.css"
+    xmlns="http://javafx.com/javafx/21"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.unpri.charactermanager.controller.CharacterController">
+
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT"
+              spacing="20"
+              style="-fx-background-color: #111827;">
+
+            <padding>
+                <Insets bottom="22" left="30"
+                        right="30" top="22"/>
+            </padding>
+
+            <VBox spacing="5">
+                <Label text="⚔ CHARACTER MANAGER"
+                       style="-fx-font-size: 25px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #f8fafc;"/>
+
+                <Label text="HERO COLLECTION | RPG MANAGEMENT SYSTEM"
+                       style="-fx-font-size: 10px;
+                              -fx-text-fill: #a5b4fc;"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="SPRINT #8"
+                   style="-fx-background-color: #312e81;
+                          -fx-text-fill: #c7d2fe;
+                          -fx-padding: 10 18;
+                          -fx-background-radius: 20;
+                          -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- FORM INPUT -->
+    <left>
+        <VBox prefWidth="310"
+              spacing="15"
+              style="-fx-background-color: #1e293b;">
+
+            <padding>
+                <Insets bottom="25" left="24"
+                        right="24" top="30"/>
+            </padding>
+
+            <Label text="CHARACTER CREATION"
+                   style="-fx-text-fill: #a5b4fc;
+                          -fx-font-size: 11px;
+                          -fx-font-weight: bold;"/>
+
+            <Label text="Create New Hero"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 23px;
+                          -fx-font-weight: bold;"/>
+
+            <Label text="Masukkan informasi karakter kamu."
+                   style="-fx-text-fill: #94a3b8;
+                          -fx-font-size: 12px;"/>
+
+            <Separator/>
+
+            <Label text="NAMA KARAKTER"
+                   style="-fx-text-fill: #cbd5e1;
+                          -fx-font-weight: bold;"/>
+
+            <TextField fx:id="nameField"
+                       prefHeight="43"
+                       promptText="Masukkan nama hero..."
+                       onKeyPressed="#handleNameKey"
+                       style="-fx-background-color: #334155;
+                              -fx-text-fill: white;
+                              -fx-prompt-text-fill: #94a3b8;"/>
+
+            <Label fx:id="nameCounter"
+                   text="0/20"
+                   style="-fx-text-fill: #a5b4fc;
+                          -fx-font-size: 11px;"/>
+
+            <Label fx:id="errorLabel"
+                   wrapText="true"
+                   style="-fx-text-fill: #ff7675;
+                          -fx-font-size: 11px;"/>
+
+            <Label text="CLASS / TYPE"
+                   style="-fx-text-fill: #cbd5e1;
+                          -fx-font-weight: bold;"/>
+
+            <ComboBox fx:id="typeComboBox"
+                      maxWidth="Infinity"
+                      prefHeight="43"
+                      promptText="Pilih class hero..."/>
+
+            <Label text="CHARACTER LEVEL"
+                   style="-fx-text-fill: #cbd5e1;
+                          -fx-font-weight: bold;"/>
+
+            <TextField fx:id="levelField"
+                       prefHeight="43"
+                       promptText="Level 1 - 99"
+                       style="-fx-background-color: #334155;
+                              -fx-text-fill: white;
+                              -fx-prompt-text-fill: #94a3b8;"/>
+
+            <Label text="Masukkan level berupa angka dari 1 sampai 99."
+                   wrapText="true"
+                   style="-fx-text-fill: #94a3b8;
+                          -fx-font-size: 10px;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button fx:id="saveButton"
+                    text="✚   SAVE CHARACTER"
+                    onAction="#handleSave"
+                    maxWidth="Infinity"
+                    prefHeight="46"
+                    disable="true"
+                    style="-fx-background-color: #6366f1;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 9;"/>
+
+            <Button text="↻   RESET FORM"
+                    onAction="#handleReset"
+                    maxWidth="Infinity"
+                    prefHeight="43"
+                    style="-fx-background-color: #334155;
+                           -fx-text-fill: white;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 9;"/>
+        </VBox>
+    </left>
+
+    <!-- CHARACTER COLLECTION -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    style="-fx-background: #0f172a;
+                           -fx-background-color: #0f172a;">
+
+            <content>
+                <VBox fx:id="characterContainer"
+                      spacing="18"
+                      style="-fx-background-color: #0f172a;">
+
+                    <padding>
+                        <Insets bottom="30" left="30"
+                                right="30" top="30"/>
+                    </padding>
+
+                    <Label text="YOUR HERO COLLECTION"
+                           style="-fx-text-fill: #a5b4fc;
+                                  -fx-font-size: 11px;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label text="My Characters"
+                           style="-fx-text-fill: white;
+                                  -fx-font-size: 27px;
+                                  -fx-font-weight: bold;"/>
+
+                    <Label text="Kelola dan lihat seluruh karakter kamu."
+                           style="-fx-text-fill: #94a3b8;
+                                  -fx-font-size: 13px;"/>
+
+                    <Separator/>
+
+                    <!-- FILTER -->
+                    <HBox alignment="CENTER_LEFT"
+                          spacing="12">
+
+                        <Label text="FILTER ROLE:"
+                               style="-fx-text-fill: #cbd5e1;
+                                      -fx-font-weight: bold;"/>
+
+                        <ComboBox fx:id="filterCombo"
+                                  onAction="#handleFilter"
+                                  prefWidth="180"
+                                  promptText="Pilih role"/>
+                    </HBox>
+
+                    <!-- HEADER JUMLAH -->
+                    <Label fx:id="collectionCountLabel"
+                           text="0 dari 0 karakter"
+                           style="-fx-text-fill: #a5b4fc;
+                                  -fx-font-size: 13px;
+                                  -fx-font-weight: bold;"/>
+
+                    <!-- SELECTED STATUS -->
+                    <Label fx:id="selectedStatusLabel"
+                           text="Belum ada karakter dipilih"
+                           style="-fx-text-fill: #94a3b8;
+                                  -fx-font-size: 12px;"/>
+
+                    <!-- EMPTY STATE -->
+                    <VBox fx:id="emptyStateContainer"
+                          alignment="CENTER"
+                          minHeight="250"
+                          spacing="12"
+                          style="-fx-background-color: #1e293b;
+                                 -fx-background-radius: 15;
+                                 -fx-border-color: #334155;
+                                 -fx-border-radius: 15;">
+
+                        <Label fx:id="emptyStateIcon"
+                               text="⚔"
+                               style="-fx-font-size: 55px;
+                                      -fx-text-fill: #818cf8;"/>
+
+                        <Label fx:id="emptyStateTitle"
+                               text="No Heroes Yet"
+                               style="-fx-font-size: 21px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: white;"/>
+
+                        <Label fx:id="emptyStateDescription"
+                               text="Tambahkan karakter pertamamu."
+                               wrapText="true"
+                               style="-fx-font-size: 12px;
+                                      -fx-text-fill: #94a3b8;"/>
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+
+    <!-- FOOTER -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT"
+              spacing="30"
+              style="-fx-background-color: #111827;
+                     -fx-border-color: #334155;
+                     -fx-border-width: 1 0 0 0;">
+
+            <padding>
+                <Insets bottom="18" left="28"
+                        right="28" top="18"/>
+            </padding>
+
+            <Label fx:id="totalCharactersLabel"
+                   text="TOTAL HEROES: 0"
+                   style="-fx-text-fill: #e2e8f0;
+                          -fx-font-weight: bold;"/>
+
+            <Label fx:id="averageLevelLabel"
+                   text="AVERAGE LEVEL: 0"
+                   style="-fx-text-fill: #a5b4fc;
+                          -fx-font-weight: bold;"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="versionLabel"
+                   text="CHARACTER MANAGER v0.8"
+                   style="-fx-text-fill: #64748b;
+                          -fx-font-size: 10px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
