@@ -200,3 +200,85 @@ Tag versi: `v0.7`
 Proyek Character Manager FX v0.7 menerapkan pola arsitektur MVC untuk memisahkan pengelolaan data, tampilan, dan pengendalian aplikasi. Melalui pembagian tugas Model Manager, View Manager, dan Controller Manager, setiap anggota kelompok bertanggung jawab terhadap bagian masing-masing.
 
 Penggunaan JavaFX, FXML, Maven, Git, dan GitHub membantu proses pengembangan serta integrasi aplikasi secara terstruktur. Dokumentasi README.md dan CONTRACT.md digunakan sebagai panduan proyek dan kesepakatan integrasi antaranggota.
+
+---
+
+## 12. TP19 — Sprint #8: Event Handling
+
+Sprint #8 melanjutkan aplikasi Sprint #7 dengan menambahkan interaksi JavaFX tanpa mengubah konsep desain utama.
+
+### Fitur Sprint #8
+
+1. **Name counter:** ChangeListener pada `nameField.textProperty()` memperbarui jumlah karakter `n/20`, menonaktifkan Save saat nama kosong, dan membersihkan pesan error saat pengguna mengetik.
+2. **Reset form:** `resetForm()` dipanggil setelah penyimpanan berhasil dan saat tombol Escape ditekan pada field nama.
+3. **Filter tipe:** ComboBox filter menyediakan All, WARRIOR, MAGE, dan ARCHER. Controller meminta hasil penyaringan melalui `CharacterManager.findByType()`.
+4. **Card hover dan selection:** kartu memiliki state normal, hover, dan selected. Klik kartu memilihnya; klik lagi membatalkan pilihan.
+5. **Delete terpilih:** tombol DELETE pada kartu hanya aktif ketika kartu tersebut dipilih. Penghapusan dilakukan melalui `CharacterManager.removeCharacter(String)`.
+6. **Double-click:** klik dua kali pada kartu menyalin nama karakter ke form dan memindahkan fokus ke field nama.
+7. **Custom behavior:** menekan Enter pada field level menjalankan proses Save, sehingga pengguna dapat menyimpan form melalui keyboard.
+
+### Peta Event Handler
+
+| Source | Event / Property | Handler | Tanggung jawab |
+|---|---|---|---|
+| saveButton | ActionEvent / FXML onAction | `handleSave()` | Validasi dan simpan karakter |
+| nameField | textProperty | ChangeListener | Counter, status Save, hapus error |
+| nameField | KeyEvent / onKeyPressed | `handleNameKey()` | Escape mereset form |
+| filterCombo | ActionEvent / FXML onAction | `handleFilter()` | Meminta filter dari Model |
+| kartu karakter | MouseEvent / setOnMouseClicked | `handleCardClick()` | Pilih, batalkan, atau double-click |
+| kartu karakter | MouseEvent / setOnMouseEntered | lambda handler | Efek hover |
+| kartu karakter | MouseEvent / setOnMouseExited | lambda handler | Kembali ke state normal |
+| tombol DELETE | ActionEvent / setOnAction | `deleteSelectedCharacter()` | Hapus karakter terpilih |
+| levelField | ActionEvent / setOnAction | `handleSave()` | Custom shortcut Enter untuk Save |
+
+### Matriks Pengujian TP19
+
+Kolom aktual di bawah sengaja ditandai menunggu uji lokal. Hasil pengujian harus diisi setelah aplikasi dijalankan; jangan mengubahnya menjadi Pass tanpa bukti.
+
+| No. | Aksi | Hasil yang diharapkan | Hasil aktual | Konsep event |
+|---:|---|---|---|---|
+| 1 | Ketik satu karakter pada nama | Counter menjadi 1/20 | Menunggu uji lokal | ChangeListener |
+| 2 | Ketik nama 20 karakter | Counter menjadi 20/20 | Menunggu uji lokal | ChangeListener |
+| 3 | Kosongkan nama | Save nonaktif dan counter 0/20 | Menunggu uji lokal | ChangeListener |
+| 4 | Ketik setelah pesan error muncul | Pesan error dibersihkan | Menunggu uji lokal | ChangeListener |
+| 5 | Tekan Save dengan nama kosong | Data tidak disimpan | Menunggu uji lokal | ActionEvent |
+| 6 | Isi nama, tipe, dan level valid lalu Save | Karakter ditambahkan dan form reset | Menunggu uji lokal | ActionEvent |
+| 7 | Pilih filter WARRIOR | Hanya karakter Warrior tampil | Menunggu uji lokal | ActionEvent dan Model |
+| 8 | Pilih filter All | Semua karakter tampil kembali | Menunggu uji lokal | ActionEvent |
+| 9 | Klik kartu karakter | Kartu menjadi selected dan Delete aktif | Menunggu uji lokal | MouseEvent |
+| 10 | Klik kartu yang sama sekali lagi | Pilihan dibatalkan dan Delete nonaktif | Menunggu uji lokal | MouseEvent |
+| 11 | Arahkan pointer ke kartu yang tidak dipilih | Efek hover tampil | Menunggu uji lokal | MouseEvent |
+| 12 | Arahkan pointer keluar dari kartu | Kartu kembali ke state normal | Menunggu uji lokal | MouseEvent |
+| 13 | Double-click kartu | Nama masuk ke form dan fokus berpindah | Menunggu uji lokal | MouseEvent |
+| 14 | Tekan Escape pada nameField | Form dikosongkan | Menunggu uji lokal | KeyEvent |
+| 15 | Klik Delete pada kartu terpilih | Karakter dihapus melalui Model | Menunggu uji lokal | ActionEvent |
+| 16 | Tekan Enter pada levelField | Proses Save dijalankan | Menunggu uji lokal | ActionEvent |
+| 17 | Klik Delete pada kartu yang belum dipilih | Tombol tidak dapat digunakan | Menunggu uji lokal | State kontrol |
+| 18 | Filter menghasilkan nol karakter | Empty state dan jumlah 0 dari total tampil | Menunggu uji lokal | ActionEvent |
+
+### Regression Summary
+
+- **Jumlah skenario:** 18.
+- **Pass:** belum dapat ditentukan sebelum pengujian pada komputer lokal.
+- **Fail:** belum dapat ditentukan sebelum pengujian pada komputer lokal.
+- **Perbaikan kode:** deklarasi resource FXML ganda pada `CharacterManagerApp.java` telah dirapikan; method filter ditambahkan pada Model; handler interaksi Sprint #8 ditambahkan pada Controller dan FXML.
+- **Catatan:** jalankan `mvn clean compile` dan `mvn javafx:run`, kemudian isi hasil aktual berdasarkan pengujian nyata.
+
+### Empat Screenshot Bukti yang Harus Ditambahkan
+
+Simpan screenshot hasil aplikasi yang benar-benar berjalan, lalu tautkan di bagian ini:
+
+1. Counter nama aktif: `docs/screenshots/01-name-counter.png`.
+2. Kartu sedang hover: `docs/screenshots/02-card-hover.png`.
+3. Kartu selected dengan status pilihan: `docs/screenshots/03-card-selected.png`.
+4. Filter aktif dan header `n dari total`: `docs/screenshots/04-active-filter.png`.
+
+### Analisis Individu
+
+Draf analisis enam topik TP19 (lebih dari 500 kata) tersedia pada:
+
+`docs/TP19_ANALISIS_EVENT_HANDLING.md`
+
+Salin isi dokumen tersebut ke Google Docs, beri judul `JavaVisual_TP19_253303621213_Florentina_Lubis`, atur akses **Anyone with the link — Viewer**, lalu tambahkan tautannya di sini setelah dokumen dibuat.
+
+**Link Google Docs TP19:** Belum ditambahkan.
