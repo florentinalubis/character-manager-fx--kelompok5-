@@ -111,30 +111,4 @@ public class CharacterManager {
     public List<Character> getAllCharacters() {
         return new ArrayList<>(characters);
     }
-<<<<<<< HEAD
 }
-<<<<<<< HEAD
-public List<Character> getAllCharacters() {
-    return new ArrayList<>(characters);
-}
-public List<Character> findByType(CharacterType type) {
-    if (type == null) {
-        return getAllCharacters();
-    }
-
-    List<Character> result = new ArrayList<>();
-
-    for (Character character : characters) {
-        if (character.getType() == type) {
-            result.add(character);
-        }
-    }
-
-    return result;
-}
-}
-=======
->>>>>>> ab1b8dd (feat(model): add character type filtering)
-=======
-}
->>>>>>> f3e5086 (feat: implement TP19 JavaFX event handling)
